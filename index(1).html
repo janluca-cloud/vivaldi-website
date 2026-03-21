@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivaldi Nutrition — 28 Nährstoffe. Ein Shot.</title>
+<meta name="description" content="Die erste All-in-One Mikronährstoff-Ampulle für Senioren. Made in Germany.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FFFBF5;
+  --bg2:#FFF7EE;
+  --bg3:#FFF3E6;
+  --surface:#FFFFFF;
+  --warm:#F9EFE2;
+  --cream:#F5EBDB;
+  --sand:#EDE2D4;
+  --gold:#B8863A;
+  --gold-bright:#D4A04A;
+  --gold-soft:#E8C98A;
+  --gold-dim:rgba(184,134,58,.08);
+  --green:#5A7A62;
+  --green-soft:#E8F0EA;
+  --navy:#2C3440;
+  --text:#2C3440;
+  --text2:#6B7280;
+  --text3:#9CA3AF;
+  --peach:#F2D9C0;
+  --peach-soft:#FBF0E5;
+  --shadow:rgba(44,52,64,.06);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* === NAV === */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  padding:0 48px;height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,251,245,.7);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(184,134,58,.1);
+  transition:all .4s;
+}
+nav.scrolled{background:rgba(255,251,245,.95);box-shadow:0 4px 24px var(--shadow)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;letter-spacing:8px;color:var(--text);font-weight:600;text-decoration:none}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;letter-spacing:.5px;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  padding:10px 24px;background:var(--gold);border:none;
+  color:#fff;font-size:12px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;text-decoration:none;border-radius:6px;transition:all .3s;
+}
+.nav-cta:hover{background:var(--gold-bright);transform:translateY(-1px);box-shadow:0 6px 20px rgba(184,134,58,.2)}
+
+/* === HERO === */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:120px 48px 80px;
+  background:linear-gradient(170deg,var(--bg) 0%,var(--bg3) 40%,var(--peach-soft) 100%);
+}
+.hero-dots{
+  position:absolute;inset:0;opacity:.4;
+  background-image:radial-gradient(circle,var(--sand) 1px,transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+}
+.hero-glow{
+  position:absolute;top:-20%;right:-10%;width:700px;height:700px;
+  background:radial-gradient(circle,rgba(184,134,58,.06) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-20%;left:-10%;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(90,122,98,.05) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1280px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  position:relative;z-index:2;
+}
+.hero-content{max-width:560px}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 20px;border-radius:100px;
+  border:1px solid rgba(184,134,58,.25);
+  font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:40px;
+  background:var(--surface);
+}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,5.5vw,68px);font-weight:700;
+  line-height:1.08;letter-spacing:-1px;
+  color:var(--text);margin-bottom:12px;
+}
+h1 em{font-style:italic;color:var(--gold)}
+
+.hero-sub{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(18px,2.2vw,24px);font-weight:400;font-style:italic;
+  color:var(--gold);line-height:1.5;margin-bottom:28px;
+}
+.hero-desc{font-size:15px;line-height:1.8;color:var(--text2);max-width:460px;margin-bottom:48px}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 40px;background:var(--gold);color:#fff;
+  font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  text-decoration:none;border-radius:8px;transition:all .4s;position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;border-radius:8px;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.2) 50%,transparent 60%);
+  transform:translateX(-100%);transition:transform .6s;
+}
+.btn-primary:hover::after{transform:translateX(100%)}
+.btn-primary:hover{background:var(--gold-bright);transform:translateY(-2px);box-shadow:0 12px 40px rgba(184,134,58,.2)}
+
+.btn-ghost{
+  padding:16px 32px;background:var(--surface);border:1px solid var(--sand);
+  color:var(--text);font-size:13px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;text-decoration:none;border-radius:8px;transition:all .3s;
+}
+.btn-ghost:hover{border-color:var(--gold);background:var(--gold-dim)}
+
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.bottle-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(184,134,58,.12);
+  animation:breathe 6s ease-in-out infinite;
+}
+.bottle-ring:nth-child(1){width:380px;height:380px}
+.bottle-ring:nth-child(2){width:300px;height:300px;animation-delay:1s;border-color:rgba(90,122,98,.1)}
+.hero-bottle{
+  position:relative;z-index:2;max-height:460px;width:auto;
+  filter:drop-shadow(0 24px 60px rgba(44,52,64,.12)) drop-shadow(0 0 40px rgba(184,134,58,.06));
+}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.05);opacity:.2}}
+
+/* === MARQUEE === */
+.marquee{
+  padding:18px 0;overflow:hidden;
+  border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);
+  background:var(--surface);
+}
+.marquee-track{display:flex;gap:48px;white-space:nowrap;animation:scroll 25s linear infinite}
+.marquee-item{
+  font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text3);display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.marquee-item span{color:var(--gold-soft);font-size:8px}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* === SECTIONS === */
+section{padding:120px 48px}
+.container{max-width:1280px;margin:0 auto}
+.label{
+  font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px;
+}
+.label::before{content:'';width:32px;height:1px;background:var(--gold)}
+.stitle{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,48px);font-weight:700;line-height:1.15;margin-bottom:20px;letter-spacing:-.5px;color:var(--text)}
+.sdesc{font-size:16px;line-height:1.8;color:var(--text2);max-width:580px;margin-bottom:64px}
+
+/* === PROBLEM === */
+.problem{background:var(--bg)}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.problem-card{
+  background:var(--surface);padding:44px 32px;border-radius:12px;
+  border:1px solid var(--sand);
+  transition:all .5s;position:relative;overflow:hidden;
+}
+.problem-card::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-soft));
+  transform:scaleX(0);transform-origin:left;transition:transform .5s;
+}
+.problem-card:hover::before{transform:scaleX(1)}
+.problem-card:hover{box-shadow:0 16px 48px var(--shadow);transform:translateY(-4px)}
+.problem-card .big{
+  font-family:'Playfair Display',serif;font-size:52px;font-weight:700;
+  color:var(--gold);line-height:1;margin-bottom:16px;
+}
+.problem-card h3{font-size:17px;font-weight:600;margin-bottom:12px;color:var(--text)}
+.problem-card p{font-size:13.5px;line-height:1.75;color:var(--text2)}
+.problem-card .src{font-size:10.5px;color:var(--text3);font-style:italic;margin-top:16px;line-height:1.5}
+
+/* === BENEFITS === */
+.benefits{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.benefits::before{
+  content:'';position:absolute;inset:0;opacity:.04;
+  background-image:radial-gradient(circle,#fff 1px,transparent 1px);
+  background-size:28px 28px;pointer-events:none;
+}
+.benefits .label{color:var(--gold-soft)}.benefits .label::before{background:var(--gold-soft)}
+.benefits .stitle{color:#fff}
+.benefits .sdesc{color:rgba(255,255,255,.7)}
+.b-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:2}
+.b-card{
+  background:rgba(255,255,255,.08);padding:32px 24px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(8px);
+  transition:all .4s;
+}
+.b-card:hover{background:rgba(255,255,255,.14);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1)}
+.b-card .ico{
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:18px;
+}
+.b-card h3{font-size:14px;font-weight:700;margin-bottom:8px;color:#fff}
+.b-card p{font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.7)}
+
+/* === HOW === */
+.how{background:var(--bg2)}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;position:relative}
+.how-grid::before{
+  content:'';position:absolute;top:52px;left:12%;width:76%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-soft),var(--gold),var(--gold-soft),transparent);
+}
+.how-step{text-align:center;position:relative;z-index:2}
+.how-num{
+  width:104px;height:104px;border-radius:50%;margin:0 auto 28px;
+  background:var(--surface);border:2px solid var(--gold-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:32px;color:var(--gold);
+  box-shadow:0 8px 32px var(--shadow);position:relative;
+}
+.how-num::after{
+  content:'';position:absolute;inset:-8px;border-radius:50%;
+  border:1px solid rgba(184,134,58,.08);
+}
+.how-step h3{font-size:18px;font-weight:600;margin-bottom:12px;color:var(--text)}
+.how-step p{font-size:14px;line-height:1.7;color:var(--text2);max-width:300px;margin:0 auto}
+
+/* === PILOT CTA === */
+.pilot{
+  background:var(--surface);position:relative;text-align:center;padding:120px 48px;
+  overflow:hidden;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);
+}
+.pilot::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(184,134,58,.04) 0%,transparent 60%);
+  pointer-events:none;
+}
+.pilot-inner{max-width:680px;margin:0 auto;position:relative;z-index:2}
+.pilot h2{
+  font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,46px);
+  font-weight:700;line-height:1.2;margin-bottom:20px;color:var(--text);
+}
+.pilot h2 em{font-style:italic;color:var(--gold)}
+.pilot-inner>p{font-size:16px;line-height:1.8;color:var(--text2);margin-bottom:48px}
+.checks{display:flex;justify-content:center;gap:28px;margin-bottom:48px;flex-wrap:wrap}
+.checks div{
+  display:flex;align-items:center;gap:8px;font-size:13px;
+  font-weight:500;color:var(--green);
+}
+.checks div::before{
+  content:'✓';width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:var(--green-soft);color:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;
+}
+
+/* === TRUST === */
+.trust{
+  padding:40px 48px;background:var(--bg3);
+  border-top:1px solid var(--sand);
+}
+.trust-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:center;gap:48px;flex-wrap:wrap}
+.trust-item{font-size:12.5px;color:var(--text3);display:flex;align-items:center;gap:8px}
+.trust-item strong{color:var(--text2)}
+
+/* === FOOTER === */
+footer{padding:48px 48px;background:var(--navy)}
+.foot{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.foot-logo{font-family:'Playfair Display',serif;font-size:18px;letter-spacing:6px;color:#fff}
+.foot-contact{font-size:13px;color:rgba(255,255,255,.5)}
+.foot-contact a{color:var(--gold-soft);text-decoration:none}
+.foot-contact a:hover{text-decoration:underline}
+.foot-legal{width:100%;text-align:center;font-size:10.5px;color:rgba(255,255,255,.35);margin-top:28px;padding-top:28px;border-top:1px solid rgba(255,255,255,.06);line-height:1.6}
+.foot-legal a{color:rgba(255,255,255,.35);text-decoration:none}.foot-legal a:hover{color:var(--gold-soft)}
+
+/* === ANIMATIONS === */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+
+/* === RESPONSIVE === */
+@media(max-width:1024px){
+  nav{padding:0 24px}section{padding:80px 24px}.hero{padding:100px 24px 60px}
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:48px}
+  .hero-content{max-width:100%;margin:0 auto}.hero-desc{margin:0 auto 40px}
+  .hero-actions{justify-content:center}.problem-grid{grid-template-columns:1fr}
+  .b-grid{grid-template-columns:repeat(2,1fr)}.how-grid{grid-template-columns:1fr;gap:40px}
+  .how-grid::before{display:none}.nav-links{display:none}
+}
+@media(max-width:600px){
+  .b-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;width:100%}
+  .btn-primary,.btn-ghost{width:100%;justify-content:center}
+  .checks{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">VIVALDI</a>
+  <div class="nav-links">
+    <a href="#problem">Das Problem</a>
+    <a href="#inhalt">Inhaltsstoffe</a>
+    <a href="#ablauf">Ablauf</a>
+    <a href="#pilot" class="nav-cta">Pilot anfragen</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">Made in Germany</div>
+      <h1>Die Pillendose<br>hat <em>ausgedient.</em></h1>
+      <p class="hero-sub">28 essenzielle Nährstoffe. Ein täglicher Shot.</p>
+      <p class="hero-desc">Vivaldi ist die erste All-in-One Mikronährstoff-Ampulle für Senioren. Ein 20ml-Trinkshot ersetzt die gesamte Supplementierung — wissenschaftlich fundiert, schonend formuliert, ohne Schluckproblem.</p>
+      <div class="hero-actions">
+        <a href="#pilot" class="btn-primary">Kostenlosen Pilot anfragen →</a>
+        <a href="#inhalt" class="btn-ghost">Inhaltsstoffe ansehen</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="bottle-ring"></div>
+      <div class="bottle-ring"></div>
+      <img src="Vivaldi_Mockup.png" alt="Vivaldi Nutrition 20ml Shot" class="hero-bottle">
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div class="marquee-track">
+  <div class="marquee-item">28 Wirkstoffe <span>●</span></div>
+  <div class="marquee-item">Kreatin-Monohydrat <span>●</span></div>
+  <div class="marquee-item">Omega-3 Algenöl <span>●</span></div>
+  <div class="marquee-item">Vitamin D3 + K2 <span>●</span></div>
+  <div class="marquee-item">Coenzym Q10 <span>●</span></div>
+  <div class="marquee-item">Vollständiger B-Komplex <span>●</span></div>
+  <div class="marquee-item">Zink + Selen + Eisen <span>●</span></div>
+  <div class="marquee-item">Lutein & Zeaxanthin <span>●</span></div>
+  <div class="marquee-item">Magnesium-Citrat <span>●</span></div>
+  <div class="marquee-item">Made in Germany <span>●</span></div>
+  <div class="marquee-item">28 Wirkstoffe <span>●</span></div>
+  <div class="marquee-item">Kreatin-Monohydrat <span>●</span></div>
+  <div class="marquee-item">Omega-3 Algenöl <span>●</span></div>
+  <div class="marquee-item">Vitamin D3 + K2 <span>●</span></div>
+  <div class="marquee-item">Coenzym Q10 <span>●</span></div>
+  <div class="marquee-item">Vollständiger B-Komplex <span>●</span></div>
+  <div class="marquee-item">Zink + Selen + Eisen <span>●</span></div>
+  <div class="marquee-item">Lutein & Zeaxanthin <span>●</span></div>
+  <div class="marquee-item">Magnesium-Citrat <span>●</span></div>
+  <div class="marquee-item">Made in Germany <span>●</span></div>
+</div></div>
+
+<section class="problem" id="problem"><div class="container">
+  <div class="label reveal">Das Problem</div>
+  <h2 class="stitle reveal reveal-d1">Senioren in Pflegeheimen sind<br>systematisch unterversorgt.</h2>
+  <p class="sdesc reveal reveal-d2">Strukturelle Lücken in der Nährstoffversorgung — und ein System, das Pflegekräfte und Bewohner gleichermaßen überfordert.</p>
+  <div class="problem-grid">
+    <div class="problem-card reveal reveal-d1"><div class="big">91%</div><h3>Vitamin-D-Unterversorgung</h3><p>In einer Studie an 168 Pflegeheimbewohnern lagen 91% unterhalb des empfohlenen Serumspiegels. Referenzwerte für Folat und mehrere B-Vitamine werden regelmäßig unterschritten.</p><div class="src">Diekmann (2010), Universität Bonn/Nürnberg; DGE Stellungnahme Vitaminversorgung</div></div>
+    <div class="problem-card reveal reveal-d2"><div class="big">10–15</div><h3>Minuten pro Bewohner, täglich</h3><p>Sortieren, verabreichen, dokumentieren. Bei 80 Bewohnern über 15 Stunden Pflegezeit pro Tag — gebunden in Medikamenten- und Supplementmanagement.</p><div class="src">Pflege-Panorama Pflegezeiterfassung; IQWiG Bericht Verblisterung</div></div>
+    <div class="problem-card reveal reveal-d3"><div class="big">9,3</div><h3>Medikamente gleichzeitig</h3><p>Jedes zusätzliche Einzelsupplement erhöht Komplexität und Fehlerrisiko. Viele Senioren können große Kapseln nicht schlucken — und werden deshalb gar nicht supplementiert.</p><div class="src">myneva Medikamentenmanagement; ESPEN Geriatrie-Leitlinie (Volkert et al., 2022)</div></div>
+  </div>
+</div></section>
+
+<section class="benefits" id="inhalt"><div class="container">
+  <div class="label reveal">Die Lösung</div>
+  <h2 class="stitle reveal reveal-d1">Was in jedem Vivaldi-Shot steckt.</h2>
+  <p class="sdesc reveal reveal-d2">Formulierung basiert auf den ESPEN-Leitlinien für klinische Ernährung in der Geriatrie und den D-A-CH-Referenzwerten der DGE.</p>
+  <div class="b-grid">
+    <div class="b-card reveal"><div class="ico">💪</div><h3>Kreatin-Monohydrat</h3><p>3g täglich. Schützt Muskelmasse und kognitive Funktion. Bestuntersuchter Wirkstoff gegen altersbedingte Sarkopenie.</p></div>
+    <div class="b-card reveal reveal-d1"><div class="ico">🐟</div><h3>Omega-3 Algenöl</h3><p>250mg EPA+DHA. Entzündungshemmend, kardio- und neuroprotektiv. Flüssig — keine großen Kapseln.</p></div>
+    <div class="b-card reveal reveal-d2"><div class="ico">🦴</div><h3>D3 + K2 + Calcium</h3><p>Knochen-Dreierkombi. 800 IE D3, 75µg K2, 250mg Calcium-Citrat. Gegen Sturz- und Osteoporoserisiko.</p></div>
+    <div class="b-card reveal reveal-d3"><div class="ico">❤️</div><h3>Coenzym Q10</h3><p>30mg. Kompensiert die Q10-senkende Wirkung von Statinen — dem häufigsten Herzmedikament bei Senioren.</p></div>
+    <div class="b-card reveal"><div class="ico">⚡</div><h3>Vollständiger B-Komplex</h3><p>Alle 8 B-Vitamine. B12 hochdosiert als Methylcobalamin für bessere Aufnahme trotz atrophischer Gastritis.</p></div>
+    <div class="b-card reveal reveal-d1"><div class="ico">🛡️</div><h3>Zink + Selen + Eisen</h3><p>Immunsystem, Wundheilung, Vitalität. Bioverfügbarste Formen: Zinkcitrat, Selenomethionin, Eisen-Bisglycinat.</p></div>
+    <div class="b-card reveal reveal-d2"><div class="ico">👁️</div><h3>Lutein & Zeaxanthin</h3><p>6mg + 1mg. Schutz vor altersbedingter Makuladegeneration — häufigste Erblindungsursache im Alter.</p></div>
+    <div class="b-card reveal reveal-d3"><div class="ico">🧠</div><h3>Magnesium-Citrat</h3><p>150mg hochbioverfügbar. Muskeln, Herzrhythmus, Schlaf. Besonders wichtig bei Diuretika-Einnahme.</p></div>
+  </div>
+</div></section>
+
+<section class="how" id="ablauf"><div class="container">
+  <div class="label reveal">Pilotprogramm</div>
+  <h2 class="stitle reveal reveal-d1">In drei Schritten zum<br>Ernährungspilot.</h2>
+  <p class="sdesc reveal reveal-d2">Kein Risiko. Kein Aufwand. Keine Kosten für Ihre Einrichtung.</p>
+  <div class="how-grid">
+    <div class="how-step reveal reveal-d1"><div class="how-num">1</div><h3>Abstimmung</h3><p>Kurzes Gespräch mit Ihrer Pflegedienstleitung. Wir informieren den Heimarzt mit einem vorbereiteten Infoblatt.</p></div>
+    <div class="how-step reveal reveal-d2"><div class="how-num">2</div><h3>8 Wochen Pilot</h3><p>Kostenlose Lieferung der Trinkampullen. Ihre Pflegekräfte stellen morgens eine Ampulle zum Frühstück. Wir erfassen die Daten.</p></div>
+    <div class="how-step reveal reveal-d3"><div class="how-num">3</div><h3>Ergebnisse</h3><p>Compliance, Verträglichkeit, Bewohner-Feedback — alles in einem Bericht. Sie entscheiden frei, ob Sie weitermachen.</p></div>
+  </div>
+</div></section>
+
+<section class="pilot" id="pilot"><div class="pilot-inner">
+  <div class="label reveal" style="justify-content:center">Jetzt bewerben</div>
+  <h2 class="reveal reveal-d1">Kostenloser 8-Wochen-Pilot<br>für <em>Ihre Einrichtung.</em></h2>
+  <p class="reveal reveal-d2">Wir suchen 3–5 Pflegeheime und Kliniken in Deutschland, die Vivaldi mit ihren Bewohnern testen möchten. Sie tragen kein Risiko — wir liefern alles.</p>
+  <div class="checks reveal reveal-d2">
+    <div>Komplett kostenlos</div><div>Made in Germany</div><div>Arzt-Infoblatt inklusive</div><div>Keine Vertragsbindung</div>
+  </div>
+  <a href="mailto:jan@vivaldi-nutrition.de?subject=Interesse%20am%20Vivaldi-Pilot&body=Guten%20Tag%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20den%20kostenlosen%208-Wochen-Pilot.%0A%0AEinrichtung%3A%20%0ABewohner%3A%20%0AAnsprechpartner%3A%20%0A%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen" class="btn-primary reveal reveal-d3">Pilot-Anfrage senden →</a>
+</div></section>
+
+<div class="trust"><div class="trust-inner">
+  <div class="trust-item">🇩🇪 <strong>Hergestellt in Deutschland</strong></div>
+  <div class="trust-item">📋 <strong>EU-konform</strong> (VO 1169/2011)</div>
+  <div class="trust-item">🔬 <strong>ESPEN & DGE</strong>-basiert</div>
+  <div class="trust-item">🌱 <strong>Laktosefrei · Glutenfrei · Vegan</strong></div>
+</div></div>
+
+<footer><div class="foot">
+  <div class="foot-logo">VIVALDI</div>
+  <div class="foot-contact"><a href="mailto:jan@vivaldi-nutrition.de">jan@vivaldi-nutrition.de</a> · +49 176 40587546</div>
+  <div class="foot-legal">© 2026 Vivaldi Nutrition · Nahrungsergänzungsmittel — kein Ersatz für eine ausgewogene Ernährung. · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+</div></footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)});
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
